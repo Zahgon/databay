@@ -134,7 +134,7 @@ class Link():
 
         :returns: list[:any:`Inlet`]
         """
-        return self._inlets
+        pass
 
     def add_inlets(self, inlets: Union[Inlet, List[Inlet]]):
         """
@@ -145,18 +145,7 @@ class Link():
 
         :raises: :any:`InvalidNodeError` if this link already contains any of the inlets being added.
         """
-        if not isinstance(inlets, list):
-            inlets = [inlets]
-
-        for inl in inlets:
-            if not isinstance(inl, Inlet):
-                raise TypeError(f"Provided inlet is not an instance of Inlet(), found: {inl}")
-
-            if inl in self._inlets:
-                raise InvalidNodeError(
-                    'Link already contains inlet: %s' % (inl))
-
-        self._inlets = self._inlets + inlets
+        pass
 
     def remove_inlets(self, inlets: Union[Inlet, List[Inlet]]):
         """
@@ -167,15 +156,7 @@ class Link():
 
         :raises: :any:`InvalidNodeError` if this link doesn't contain any of the inlets being removed.
         """
-        if not isinstance(inlets, list):
-            inlets = [inlets]
-
-        for inl in inlets:
-            if inl not in self._inlets:
-                raise InvalidNodeError(
-                    'Link does not contain inlet: %s' % (inl))
-
-            self._inlets.remove(inl)
+        pass
 
     @property
     def outlets(self) -> List[Outlet]:
@@ -184,7 +165,7 @@ class Link():
 
         :returns: list[:any:`Outlet`]
         """
-        return self._outlets
+        pass
 
     def add_outlets(self, outlets: Union[Outlet, List[Outlet]]):
         """
@@ -195,18 +176,7 @@ class Link():
 
         :raises: :any:`InvalidNodeError` if this link already contains any of the outlets being added.
         """
-        if not isinstance(outlets, list):
-            outlets = [outlets]
-
-        for outl in outlets:
-            if not isinstance(outl, Outlet):
-                raise TypeError(f"Provided outlet is not an instance of Outlet(), found: {outl}")
-
-            if outl in self._outlets:
-                raise InvalidNodeError(
-                    'Link already contains outlet: %s' % (outl))
-
-        self._outlets = self._outlets + outlets
+        pass
 
     def remove_outlets(self, outlets: Union[Outlet, List[Outlet]]):
         """
@@ -217,15 +187,7 @@ class Link():
 
         :raises: :any:`InvalidNodeError` if this link doesn't contain any of the outlets being removed.
         """
-        if not isinstance(outlets, list):
-            outlets = [outlets]
-
-        for outl in outlets:
-            if outl not in self._outlets:
-                raise InvalidNodeError(
-                    'Link does not contain outlet: %s' % (outl))
-
-            self._outlets.remove(outl)
+        pass
 
     @property
     def interval(self) -> datetime.timedelta:
@@ -235,7 +197,7 @@ class Link():
         :returns: interval object
         :rtype: :class:`datetime.timedelta`
         """
-        return self._interval
+        pass
 
     def set_job(self, job):  # pragma: no cover
         """
@@ -252,7 +214,7 @@ class Link():
 
         :returns: Job this link is executed with.
         """
-        return self._job
+        pass
 
     @property
     def name(self) -> str:
@@ -264,9 +226,7 @@ class Link():
         :returns: Name of this link
         :rtype: str
         """
-        warnings.warn(
-            '\'Link.name\' property was deprecated in 0.2.0 and will be removed in version 1.0. Use \'Link.tags\' instead.')
-        return self.tags[0] if len(self.tags) else ''
+        pass
 
     @property
     def tags(self) -> List[str]:
@@ -276,7 +236,7 @@ class Link():
         :returns: Tags of this link
         :rtype: List[str]
         """
-        return self._tags
+        pass
 
     def transfer(self):
         """

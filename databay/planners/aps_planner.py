@@ -98,8 +98,7 @@ class ApsPlanner(BasePlanner):
 
 
     def _exception_listener(self, event):
-        if event.code is EVENT_JOB_ERROR:
-            self._on_exception(event.exception, self.links_by_jobid[event.job_id])
+        pass
 
     def _schedule(self, link: Link):
         """
@@ -121,10 +120,7 @@ class ApsPlanner(BasePlanner):
         :type link: :any:`Link`
         :param link: Link to be unscheduled
         """
-        if link.job is not None:
-            link.job.remove()
-            self.links_by_jobid.pop(link.job.id, None)
-            link.set_job(None)
+        pass
 
     def start(self):
         """
@@ -141,15 +137,13 @@ class ApsPlanner(BasePlanner):
         """
         Pause this planner. Calls :any:`APScheduler.pause() <apscheduler.schedulers.base.BaseScheduler.pause>`
         """
-        _LOGGER.info('Pausing %s' % str(self))
-        self._scheduler.pause()
+        pass
 
     def resume(self):
         """
         Resume this planner. Calls :any:`APScheduler.resume() <apscheduler.schedulers.base.BaseScheduler.resume>`
         """
-        _LOGGER.info('Resuming %s' % str(self))
-        self._scheduler.resume()
+        pass
 
     def shutdown(self, wait: bool = True):
         """
@@ -177,15 +171,7 @@ class ApsPlanner(BasePlanner):
         """
         Unschedule and clear all links. It can be used while planner is running. APS automatically removes jobs, so we only clear the links.
         """
-        for link in self.links:
-            self.links_by_jobid.pop(link.job.id, None)
-            try:
-                link.job.remove()
-            except JobLookupError:
-                pass  # APS already removed jobs if shutdown was called before purge, otherwise let's do it ourselves
-            link.set_job(None)
-
-        self._links = []
+        pass
 
     @property
     def running(self):
@@ -196,7 +182,7 @@ class ApsPlanner(BasePlanner):
         :return: State of this planner
         :rtype: bool
         """
-        return self._scheduler.state == STATE_RUNNING
+        pass
 
     def __repr__(self):
         return 'ApsPlanner(threads:%s)' % (self._threads)

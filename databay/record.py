@@ -25,8 +25,7 @@ class Record():
         :returns: Data stored in this record.
         :rtype: Any
         """
-
-        return self._payload
+        pass
 
     @property
     def metadata(self) -> dict:
@@ -34,8 +33,7 @@ class Record():
         :returns: Metadata attached to this record.
         :rtype: :any:`dict`
         """
-
-        return self._metadata
+        pass
 
     def __repr__(self):
         """

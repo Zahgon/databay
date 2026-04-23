@@ -41,7 +41,7 @@ class Inlet(ABC):
         :returns: Metadata dictionary.
         :rtype: dict
         """
-        return self._metadata
+        pass
 
     async def _pull(self, update: 'da.Update'):
         if self._uses_coroutine:
@@ -177,7 +177,7 @@ class Inlet(ABC):
 
         :rtype: bool
         """
-        return self._active
+        pass
 
     def __repr__(self):
         s = "%s(" % (self.__class__.__name__)

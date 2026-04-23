@@ -79,8 +79,7 @@ class SchedulePlanner(BasePlanner):
         :return: Refresh interval frequency.
         :rtype: float
         """
-
-        return self._refresh_interval
+        pass
 
     def _create_thread_pool(self):
         """
@@ -103,15 +102,10 @@ class SchedulePlanner(BasePlanner):
             self._thread_pool = None
 
     def _try_job(self, link):
-        try:
-            link.transfer()
-        except:
-            import sys
-            with self._exc_lock:
-                self._exc_info.append((sys.exc_info(), link))
+        pass
 
     def _run_job(self, link):
-        self._thread_pool.submit(self._try_job, link)
+        pass
 
     def _schedule(self, link: Link):
         """
@@ -138,10 +132,7 @@ class SchedulePlanner(BasePlanner):
         :type link: :any:`Link`
         :param link: Link to be unscheduled
         """
-
-        if link.job is not None:
-            schedule.cancel_job(link.job)
-            link.set_job(None)
+        pass
 
     def start(self):
         """
@@ -201,7 +192,7 @@ class SchedulePlanner(BasePlanner):
         :return: State of this planner
         :rtype: bool
         """
-        return self._running
+        pass
 
     def __repr__(self):
         return 'SchedulePlanner(threads:%s, refresh_interval:%s)' \

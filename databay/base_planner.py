@@ -55,7 +55,7 @@ class BasePlanner(ABC):
 
         :return: list[:any:`Link`]
         """
-        return self._links
+        pass
 
     def add_links(self, links: Union[Link, List[Link]]):
         """
@@ -84,18 +84,7 @@ class BasePlanner(ABC):
 
         :raises: :py:class:`MissingLinkError <errors.MissingLinkError>` if link is not found.
         """
-        if not isinstance(links, list):
-            links = [links]
-
-        for link in links:
-            if link not in self._links:
-                raise MissingLinkError(
-                    f'Planner does not contain the link: {link}')
-
-            if link.job is not None:
-                self._unschedule(link)
-
-            self._links.remove(link)
+        pass
 
     @abstractmethod
     def _schedule(self, link: Link):
@@ -211,10 +200,7 @@ class BasePlanner(ABC):
         """
         Unschedule and clear all links. It can be used while planner is running.
         """
-        for link in self.links:
-            self._unschedule(link)
-
-        self._links = []
+        pass
 
     @property
     @abstractmethod
@@ -232,11 +218,7 @@ class BasePlanner(ABC):
         """
         Immediately force a transfer on all Links governed by this planner.
         """
-        for link in self.links:
-            try:
-                link.transfer()
-            except Exception as e:
-                self._on_exception(e, link)
+        pass
 
 
     def __repr__(self):
@@ -247,6 +229,4 @@ class BasePlanner(ABC):
         """
         Callback used when the process is exiting, used to attempt a graceful shutdown.
         """
-        if self.shutdown_at_exit and self.running:
-            _LOGGER.info(f'Attempting to shutdown planner "{self}" gracefully.')
-            self.shutdown(True)
+        pass

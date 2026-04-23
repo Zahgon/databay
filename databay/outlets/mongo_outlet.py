@@ -34,10 +34,7 @@ def ensure_connection(fn):
     """
     @functools.wraps(fn)
     def wrapper(self, *args, **kwargs):
-        if self._db is None:
-            self.connect()
-            # raise RuntimeError('Database is not connected')
-        return fn(self, *args, **kwargs)
+        pass
     return wrapper
 
 

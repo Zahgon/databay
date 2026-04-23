@@ -38,14 +38,6 @@ def initialise():
     # monkey patch on asyncio.run for Python versions below 3.7.
     if sys.version_info[0] >= 3 and sys.version_info[1] <= 6:
         def asyncio_run_monkey_patch(task):
-            try:
-                loop = asyncio.get_event_loop()
-            except RuntimeError as e:
-                if "There is no current event loop" in str(e):
-                    loop = asyncio.new_event_loop()
-                    asyncio.set_event_loop(loop)
-                else:
-                    raise e
-            return loop.run_until_complete(task)
+            pass
 
         asyncio.run = asyncio_run_monkey_patch

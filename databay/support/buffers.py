@@ -67,19 +67,10 @@ class Buffer():
 
 
     def _count_controller(self, records:List[Record]) -> bool:
-        if len(records) > self.count_threshold:
-            return True
-        else:
-            return False
+        pass
 
     def _time_controller(self, records:List[Record]) -> bool:
-        if self.time_start is None:
-            self.time_start = time.time()
-
-        if time.time() > (self.time_start + self.time_threshold):
-            return True
-        else:
-            return False
+        pass
 
     def get_controllers(self):
         """
@@ -88,49 +79,11 @@ class Buffer():
         :returns: list of controllers
         :rtype: list[:any:`callable`]
         """
-        controllers = []
-        controllers = controllers + self.custom_controllers
-        if self.count_threshold is not None:
-            controllers.append(self._count_controller)
-        if self.time_threshold is not None:
-            controllers.append(self._time_controller)
-        return controllers
+        pass
 
 
     def _execute(self, records:List[Record]) -> List[Record]:
-        self.records += records
-        rv = []
-        if self.flush:
-            rv =  self.records
-        else:
-            if self.conjugate_controllers:
-                controllers_passing = True
-                for controller in self.get_controllers():
-                    try:
-                        controllers_passing &= controller(self.records)
-                    except Exception as e:
-                        _LOGGER.exception(f'Exception while running controller {controller} with records {records}. Content: {str(e)}')
-                        continue
-
-                    if not controllers_passing:
-                        break # one controller returned False, skip the rest
-                if controllers_passing:
-                    rv = self.records
-            else:
-                for controller in self.get_controllers():
-                    try:
-                        decision = controller(self.records)
-                    except Exception as e:
-                        _LOGGER.exception(f'Exception while running controller {controller} with records {records}. Content: {str(e)}')
-                        continue
-
-                    if decision:
-                        rv = self.records
-                        break # one controller returned True, skip the rest
-
-        if rv != []:
-            self.reset()
-        return rv
+        pass
 
 
     def __call__(self, records:List[Record]):
@@ -140,9 +93,4 @@ class Buffer():
         """
         Resets this buffer, resetting the controllers' counters and emptying the list of records stored.
         """
-        self.records = []
-        self.time_start = None
-        self.flush = False
-
-        if self.on_reset is not None:
-            self.on_reset()
+        pass
